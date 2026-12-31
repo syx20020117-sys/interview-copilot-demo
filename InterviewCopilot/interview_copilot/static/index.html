@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>面试伴航 · Interview Companion</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/quick-cards.css">
+  <script src="/static/quick-cards.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-cards" viewBox="0 0 24 24"><path d="M3 15V5a2 2 0 0 1 2-2h13"/><rect x="7" y="7" width="14" height="14" rx="2"/><path d="M11 12h6m-6 4h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4m4-8v12m4-15v18m4-15v12m4-8v4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v15M3 4h5a4 4 0 0 1 4 2 4 4 0 0 1 4-2h5v15h-5a5 5 0 0 0-4 2 5 5 0 0 0-4-2H3z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 7a7 7 0 0 1 11-1l3 6M4 12l3 6a7 7 0 0 0 11-1"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5zM20 2v4m-2-2h4"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 10h2l2-3 2 7 2-4h2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8zm0 0v5h5M8 12h8m-8 4h5"/></symbol>
+    <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="m3 3 18 18M9 9v3a3 3 0 0 0 5 2M9 5a3 3 0 0 1 6 0v5M5 10v2a7 7 0 0 0 12 5m2-7v2m-7 7v3m-4 0h8"/></symbol>
+  </defs></svg>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#live" aria-label="面试伴航首页"><span class="brand-mark"><svg class="icon"><use href="#i-wave"/></svg></span><span><strong>面试伴航</strong><small>INTERVIEW COMPANION</small></span></a>
+      <div class="sidebar-label">我的工作空间</div>
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-item active" data-view="live" type="button"><svg class="icon"><use href="#i-wave"/></svg><span>实时面试</span><span class="nav-dot"></span></button>
+        <button class="nav-item" data-view="prepare" type="button"><svg class="icon"><use href="#i-book"/></svg><span>面试准备</span></button>
+        <button class="nav-item" data-view="cards" type="button"><svg class="icon"><use href="#i-cards"/></svg><span>智能速答库</span></button>
+        <button class="nav-item" data-view="history" type="button"><svg class="icon"><use href="#i-clock"/></svg><span>会话记录</span></button>
+        <button class="nav-item" data-view="settings" type="button"><svg class="icon"><use href="#i-settings"/></svg><span>连接与设置</span></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="privacy-card"><svg class="icon"><use href="#i-shield"/></svg><strong>专注倾听，对话有底</strong><p>手动选择音频输入<br>仅在监听或录制声纹时采集</p><span><span class="tiny-dot"></span> 本机运行 · 资料本地保存</span></div><div class="sidebar-footer"><span class="version-dot"></span> DESKTOP WORKSPACE <span>01</span></div></div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar"><div class="breadcrumb">工作空间 <span>/</span> <strong id="breadcrumb-current">实时面试</strong></div><div class="topbar-right"><span class="connection-status" id="connection-status"><span class="tiny-dot"></span><span id="connection-text">正在连接</span></span><span class="topbar-divider"></span><label class="sr-only" for="active-profile">当前面试资料</label><select id="active-profile" class="profile-select"><option value="">暂无面试资料</option></select><span class="avatar">我</span></div></header>
+      <main>
+        <section id="view-live" class="view active" aria-labelledby="live-title">
+          <div class="page-heading"><div><div class="eyebrow">IN THE CONVERSATION</div><h1 id="live-title">从容应答，每一次机会。</h1><p>听清问题，连接你的经历，让思路先一步抵达。</p></div><button id="new-session" type="button" class="button secondary"><svg class="icon"><use href="#i-plus"/></svg>新建会话</button></div>
+          <div class="context-strip"><div class="context-icon"><svg class="icon"><use href="#i-book"/></svg></div><div class="context-main"><span class="overline">本场面试资料</span><strong id="live-context-title">先准备一份属于你的面试资料</strong></div><div class="context-meta" id="context-completeness">简历 · 岗位 · 公司背景</div><button id="edit-context" type="button" class="text-button">编辑资料 <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+          <div class="audio-bar"><div class="audio-device"><svg class="icon muted"><use href="#i-monitor"/></svg><div><label for="audio-device">音频输入</label><div class="device-line"><select id="audio-device"><option value="">系统默认播放设备</option></select><button id="refresh-devices" type="button" class="icon-button" title="刷新音频设备" aria-label="刷新音频设备"><svg class="icon"><use href="#i-refresh"/></svg></button></div></div></div><div class="audio-level"><div class="level-track" aria-label="音频输入音量"><span id="level-fill"></span></div><span id="audio-status-label">尚未监听</span></div><div class="audio-actions"><button id="warmup" class="button quiet small" type="button">预热识别</button><button id="open-overlay-live" class="button secondary overlay-open" type="button" title="打开可移动、可调透明度的独立答案窗口" aria-describedby="overlay-status"><svg class="icon"><use href="#i-monitor"/></svg>打开半透明窗</button><button id="toggle-listening" aria-keyshortcuts="Alt+Q" class="button primary" type="button"><svg class="icon"><use href="#i-wave"/></svg><span>开始监听</span><kbd>Alt + Q</kbd></button></div></div>
+          <div class="live-workspace">
+            <section class="transcript-card panel" aria-labelledby="transcript-title">
+              <div class="panel-heading">
+                <h2 id="transcript-title"><span class="small-status-dot" id="listening-dot"></span>实时转写<span class="small-badge" id="transcript-count" title="本场会话的转写条数">0 条</span></h2>
+                <button id="answer-current" type="button" class="button secondary small" aria-keyshortcuts="F2" disabled>
+                  <span id="cut-action">回答面试官问题</span><kbd>F2</kbd>
+                </button>
+              </div>
+              <div class="transcript-hint">
+                <label class="switch-label"><input id="speaker-tracking" type="checkbox" checked aria-describedby="input-hint"><span class="switch" aria-hidden="true"></span><span>区分说话人</span></label>
+                <span class="small-badge" id="speaker-count" title="本轮已识别的说话人数，包含本人。停止监听后重新计数。" hidden></span>
+                <button type="button" id="open-voiceprint" class="text-button" aria-haspopup="dialog" hidden>我的声纹</button>
+                <p id="input-hint" role="status">按需选择电脑声音或麦克风</p>
+              </div>
+              <p id="transcript-partial" class="transcript-partial" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+              <div class="transcript-list" id="transcript-list"></div>
+              <div id="live-questions" hidden>
+                <details id="queued-questions" name="question-groups" hidden>
+                  <summary aria-live="polite"></summary>
+                  <ol aria-label="已排队的追问"></ol>
+                </details>
+                <div id="pending-group" hidden>
+                  <details id="pending-questions" name="question-groups">
+                    <summary aria-live="polite"></summary>
+                    <ol aria-label="本轮待答片段"></ol>
+                  </details>
+                  <button id="skip-pending" type="button" title="只跳过未提交的问题，保留正在生成和排队的回答">跳过本轮</button>
+                </div>
+              </div>
+              <div class="transcript-footer">
+                <label class="switch-label"><input id="auto-answer" type="checkbox"><span class="switch" aria-hidden="true"></span><span id="auto-answer-label">仅自动回答面试官的提问</span></label>
+                <p id="auto-answer-note">也可手动选择问题后生成回答</p>
+              </div>
+            </section>
+<section class="answer-card panel" aria-labelledby="answer-title"><div class="panel-heading"><h2 id="answer-title"><svg class="icon teal"><use href="#i-spark"/></svg><span id="answer-type">口述回答</span></h2><div class="answer-heading-meta"><button id="open-overlay" type="button" class="button quiet small overlay-open" title="将最新回答打开为可移动的桌面悬浮窗"><svg class="icon"><use href="#i-monitor"/></svg>悬浮窗</button><span id="answer-latency" class="latency" title="首字耗时仅统计回答请求到首个文字的等待，不包含语音识别与断句停顿。"></span><span class="live-badge" id="generation-state">等待问题</span></div></div><p id="overlay-status" class="overlay-status field-help" role="status" aria-live="polite"></p><div class="answer-content" id="answer-content"><div class="answer-empty" id="answer-empty"><div class="orbit-art"><div class="orbit-ring one"></div><div class="orbit-ring two"></div><span class="orbit-dot"></span><div class="orbit-center"><svg class="icon"><use href="#i-spark"/></svg></div></div><div class="eyebrow">YOUR EXPERIENCE, CLEARLY EXPRESSED</div><h3>好回答，来自真实的你。</h3><p>结合简历和岗位资料，<br>用你的口吻生成可以直接说出口的回答。</p><div class="onboarding-steps"><button data-go="prepare" type="button"><span>01</span>添加面试资料<svg class="icon"><use href="#i-arrow"/></svg></button><button data-go="settings" type="button"><span>02</span>连接 DeepSeek<svg class="icon"><use href="#i-arrow"/></svg></button></div></div><article id="answer-article" hidden><div class="question-label">当前问题</div><h3 id="answer-question"></h3><div id="answer-body" class="answer-body" aria-live="polite" aria-atomic="false"></div><div id="answer-sources" class="answer-sources"></div></article></div><div class="answer-footer"><span class="answer-footnote" id="answer-footnote">以真实经历为依据 · 由你决定如何表达</span><div id="answer-tools" class="answer-tools" hidden><button id="card-from-answer" type="button" class="text-button" aria-haspopup="dialog" hidden>存为速答</button><button id="copy-answer" type="button" class="icon-button" title="复制回答" aria-label="复制回答"><svg class="icon"><use href="#i-copy"/></svg></button><button id="feedback-useful" type="button" class="feedback-button" aria-label="标记回答有帮助">有帮助</button><button id="feedback-improve" type="button" class="feedback-button" aria-label="标记回答待改进">待改进</button></div></div><div id="previous-answers" class="previous-answers" hidden><label for="answer-select">本场回答</label><select id="answer-select"></select></div></section></div>
+          <div class="manual-question"><div class="manual-label"><svg class="icon"><use href="#i-grid"/></svg><label for="manual-question">也可以手动输入问题</label><span>Ctrl + Enter 生成</span></div><div class="manual-input-row"><textarea id="manual-question" rows="2" placeholder="例如：请介绍一个你主导过的项目，以及你解决的关键问题……"></textarea><div class="manual-actions"><button id="stop-answer" type="button" class="button secondary" hidden><svg class="icon"><use href="#i-stop"/></svg>停止生成</button><button id="generate-answer" type="button" class="button primary">生成回答<svg class="icon"><use href="#i-arrow"/></svg></button></div></div></div>
+          <div class="workspace-note"><span id="live-status-message">准备就绪后开始监听，也可以直接输入问题。</span><a href="/api/session/export" class="text-button" download><svg class="icon"><use href="#i-download"/></svg>导出本场</a></div>
+        </section>
+        <section id="view-prepare" class="view" aria-labelledby="prepare-title" hidden>
+          <div class="page-heading"><div><div class="eyebrow">BEFORE THE CONVERSATION</div><h1 id="prepare-title">准备充分，表达自然。</h1><p>为每家公司建立专属资料，让回答始终围绕你的目标。</p></div><button id="create-profile" type="button" class="button secondary"><svg class="icon"><use href="#i-plus"/></svg>新建面试资料</button></div>
+          <div class="prepare-layout"><aside class="preparation-aside"><div class="panel profile-list-panel"><div class="panel-heading"><h2>我的面试资料</h2><span id="profile-count" class="small-badge">0</span></div><div id="profile-list" class="profile-list"></div></div><div class="prep-tip"><span class="eyebrow">A LITTLE PREPARATION</span><h3>把经历写具体一点。</h3><p>真实的任务、你做的行动、可验证的结果，比一长串技能更能帮助你表达。</p><svg class="icon"><use href="#i-book"/></svg></div></aside><div class="panel profile-editor"><form id="profile-form"><div class="panel-heading"><h2 id="profile-editor-title">新建面试资料</h2><span id="profile-save-status" class="subtle">尚未保存</span></div><div class="form-content"><div class="field"><label for="profile-name">资料名称 <span class="required">*</span></label><input id="profile-name" name="name" required placeholder="例如：产品经理 · 秋季面试"></div><div class="form-grid"><div class="field"><label for="profile-company">目标公司</label><input id="profile-company" name="company" placeholder="公司或团队名称"></div><div class="field"><label for="profile-role">目标岗位</label><input id="profile-role" name="role" placeholder="例如：高级产品经理"></div></div><div class="field custom-prompt-field"><label for="profile-custom-prompt">AI 回答要求 <span class="subtle">自定义提示词 · 语气 · 风格</span></label><textarea id="profile-custom-prompt" name="custom_prompt" rows="4" maxlength="4000" aria-describedby="custom-prompt-help" placeholder="例如：用第一人称，语气自然、口语化。先说结论，再结合我的真实经历举例。回答简短一些，突出客户沟通和解决问题的能力。"></textarea><span id="custom-prompt-help" class="field-help">自由填写回答的语气、结构、长短和重点，最多 4,000 字符。保存后用于这份面试资料；留空使用默认风格。</span></div><div class="material-tabs" role="tablist" aria-label="面试资料类型"><button type="button" data-material="resume" class="active" role="tab" aria-selected="true">个人简历</button><button type="button" data-material="jd" role="tab" aria-selected="false">岗位要求</button><button type="button" data-material="company_notes" role="tab" aria-selected="false">公司背景</button><button type="button" data-material="materials" role="tab" aria-selected="false">补充资料</button></div><div class="material-pane" data-pane="resume"><div class="field"><label for="profile-resume">你的经历与项目</label><textarea id="profile-resume" name="resume" rows="13" placeholder="粘贴简历内容，或导入文件。&#10;&#10;建议包括：教育背景、工作经历、项目职责、关键行动和量化成果。&#10;回答会以这些真实信息为依据，不虚构你的经历。"></textarea><span class="field-help">清晰的项目过程和成果，有助于生成更贴近你的回答。</span></div></div><div class="material-pane" data-pane="jd" hidden><div class="field"><label for="profile-jd">职位描述与能力要求</label><textarea id="profile-jd" name="jd" rows="13" placeholder="粘贴岗位职责、任职要求，以及你特别关注的能力点。"></textarea><span class="field-help">系统会将岗位要求与你的经历关联。</span></div></div><div class="material-pane" data-pane="company_notes" hidden><div class="field"><label for="profile-company-notes">公司、业务与团队背景</label><textarea id="profile-company-notes" name="company_notes" rows="9" placeholder="添加公司产品、业务模式、团队方向、近期动态等已核实的信息。"></textarea></div><div class="field"><label for="profile-source-notes">信息来源与日期</label><textarea id="profile-source-notes" name="source_notes" rows="3" placeholder="例如：公司官网招聘页（2026-09-10），附页面链接。"></textarea><span class="field-help">公司信息由你提供；保留来源便于核实，避免使用过期结论。</span></div></div><div class="material-pane" data-pane="materials" hidden><div class="field"><label for="profile-materials">其他面试准备资料</label><textarea id="profile-materials" name="materials" rows="13" placeholder="可添加作品介绍、项目复盘、常见问答、面试轮次、个人表达偏好等。"></textarea><span class="field-help">优先添加与当前岗位相关的资料。</span></div></div><div class="import-row"><div><svg class="icon"><use href="#i-upload"/></svg><span>导入到</span><label class="sr-only" for="import-target">文件内容导入位置</label><select id="import-target"><option value="resume">个人简历</option><option value="jd">岗位要求</option><option value="company_notes">公司背景</option><option value="materials">补充资料</option></select></div><button id="import-file-button" type="button" class="button secondary small">选择文件</button><input id="import-file" type="file" accept=".pdf,.docx,.txt,.md" hidden></div><div class="field-help import-help" id="import-help" role="status" aria-live="polite">支持带文字的 PDF、Word (.docx)、TXT、Markdown，最大 8 MB。导入后点击“保存并用于面试”。</div></div><div class="editor-footer"><button id="delete-profile" type="button" class="text-button danger"><svg class="icon"><use href="#i-trash"/></svg>删除</button><button id="save-profile" type="submit" class="button primary"><svg class="icon"><use href="#i-check"/></svg>保存并用于面试</button></div></form><div class="preparation-actions"><div><strong>再向前准备一步</strong><p>根据已保存的资料，梳理面试重点与复盘建议。</p></div><div><button id="generate-prepare" type="button" class="button secondary small">生成准备清单</button><button id="generate-review" type="button" class="button secondary small">复盘本场面试</button></div></div></div></div>
+        </section>
+        <section id="view-cards" class="view" aria-labelledby="cards-title" hidden>
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">QUICK ANSWERS</div>
+              <h1 id="cards-title">智能速答库</h1>
+              <p>当前档案 · <strong id="cards-profile"></strong>　切换档案时，题库随之切换。</p>
+            </div>
+            <div class="cards-actions">
+              <button id="cards-import" class="button secondary" type="button" aria-haspopup="dialog"><svg class="icon"><use href="#i-upload"/></svg>导入 TXT</button>
+              <button id="cards-new" class="button primary" type="button" aria-haspopup="dialog"><svg class="icon"><use href="#i-plus"/></svg>新建速答卡</button>
+            </div>
+          </div>
+          <div class="cards-layout">
+            <section class="panel cards-index">
+              <div class="panel-heading"><h2>我的速答卡 <span class="small-badge" id="cards-count"></span></h2></div>
+              <div class="field cards-search">
+                <label for="cards-filter" class="sr-only">搜索问题、问法或回答</label>
+                <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                <input id="cards-filter" type="search" placeholder="搜索问题、问法或回答" maxlength="500">
+              </div>
+              <div id="cards-list" aria-label="速答卡列表"></div>
+              <p id="cards-legacy" hidden>「补充资料」里的旧速答也会参与匹配，请在原处编辑或移除。</p>
+            </section>
+            <div class="cards-content">
+              <section class="panel cards-trial">
+                <form id="cards-test" class="field">
+                  <label for="cards-query"><svg class="icon"><use href="#i-wave"/></svg>本地试问<span>只查当前档案，不请求 AI</span></label>
+                  <div>
+                    <input id="cards-query" required maxlength="8000" placeholder="换种问法试试，或连续问两个问题">
+                    <button type="submit" class="button secondary" id="cards-run">试问</button>
+                  </div>
+                </form>
+                <div id="cards-results" role="status"></div>
+              </section>
+              <section class="panel cards-detail">
+                <div id="cards-empty">
+                  <svg class="icon" aria-hidden="true"><use href="#i-cards"/></svg>
+                  <h2>从一道常见问题开始</h2>
+                  <p>写下你核对过的回答，或在「实时面试」中将回答存为速答。<br>下次遇到相似的问题，优先使用本地答案。</p>
+                  <button id="cards-sample" type="button" class="button secondary" aria-haspopup="dialog">用示例新建</button>
+                </div>
+                <article id="cards-article" hidden>
+                  <div class="panel-heading">
+                    <h2>速答卡详情</h2>
+                    <div class="cards-actions">
+                      <button type="button" class="text-button danger" id="cards-delete">删除</button>
+                      <button type="button" class="button secondary small" id="cards-edit" aria-haspopup="dialog">编辑卡片</button>
+                    </div>
+                  </div>
+                  <div class="cards-body">
+                    <h3 id="cards-question"></h3>
+                    <div id="cards-variants"></div>
+                    <div class="cards-cue"><h4>极简提词</h4><p id="cards-cue"></p></div>
+                    <h4>完整回答</h4>
+                    <p id="cards-answer"></p>
+                    <p id="cards-source"></p>
+                  </div>
+                </article>
+              </section>
+            </div>
+          </div>
+        </section>
+        <section id="view-settings" class="view" aria-labelledby="settings-title" hidden>
+          <div class="page-heading"><div><div class="eyebrow">MAKE IT YOURS</div><h1 id="settings-title">连接顺畅，思路更快。</h1><p>配置回答服务和声音识别，让面试时的等待更少。</p></div><span id="settings-save-status" class="subtle">设置保存在本机</span></div>
+          <div id="secret-read-error" class="inline-note error-text" role="alert" hidden><strong>已保存的 API 密钥暂时无法读取</strong><br>本机的加密密钥文件仍保留，可能是这次启动环境不同。请先保存未完成的资料，再点击下方“退出应用”，通过桌面“面试伴航”快捷方式重新打开。</div>
+          <form id="settings-form"><div class="settings-grid"><div class="settings-column"><section class="panel settings-card"><div class="panel-heading"><h2><span class="number-badge">01</span>回答服务</h2><span class="provider-badge">DeepSeek</span></div><div class="form-content"><div class="field"><label for="deepseek-key">API Key <span id="deepseek-key-status" class="saved-badge"></span></label><input id="deepseek-key" name="deepseek_key" type="password" autocomplete="new-password" placeholder="输入你的 DeepSeek API Key"><span class="field-help">密钥仅保存在本机，回答时发送给 DeepSeek 官方服务。</span></div><label class="checkbox-label"><input id="delete-deepseek-key" type="checkbox">清除已保存的 DeepSeek 密钥</label><div class="field"><label for="deepseek-model">回答模型</label><input id="deepseek-model" name="deepseek_model" value="deepseek-flash"><span class="field-help">默认使用快速模型，以流式方式逐步显示回答。</span></div><div class="form-grid"><div class="field"><label for="answer-language">回答语言</label><select id="answer-language" name="answer_language"><option value="zh">中文</option><option value="en">English</option><option value="auto">跟随问题</option></select></div><div class="field"><label for="answer-style">表达方式</label><select id="answer-style" name="answer_style"><option value="concise">自然口语 · 简洁</option><option value="star">STAR 项目叙述</option><option value="technical">技术分析</option></select></div></div><button id="test-connection" type="button" class="button secondary"><svg class="icon"><use href="#i-refresh"/></svg>保存并测试连接</button><p id="connection-test-result" class="field-help" aria-live="polite"></p></div></section><section class="local-note"><svg class="icon"><use href="#i-shield"/></svg><div><strong>让资料留在你掌握的地方</strong><p>简历、面试资料和会话记录保存在本机。生成回答时，相关文字会发送到你配置的回答服务。</p></div></section></div><section class="panel settings-card"><div class="panel-heading"><h2><span class="number-badge">02</span>声音识别</h2><span class="small-badge">可选音频输入</span></div><div class="form-content"><div class="field"><label for="asr-provider">识别方式</label><select id="asr-provider" name="asr_provider"><option value="qwen">阿里云千问 · 实时识别（推荐）</option><option value="local">本地识别 · 音频留在电脑</option><option value="cloud">其他云端 · 自定义服务</option></select></div><div class="field"><label for="asr-language">对话语言</label><select id="asr-language" name="asr_language"><option value="zh">中文</option><option value="en">English</option><option value="auto">自动（中英）</option></select><span class="field-help">主要说中文时选“中文”；英文或中英混合面试可选“自动（中英）”。</span></div><div id="qwen-asr-fields" hidden>
+  <div class="field qwen-timing">
+    <label for="qwen-quiet-ms">自动提交前的连续静音 <output id="qwen-quiet-value" for="qwen-quiet-ms">800 毫秒</output></label>
+    <input id="qwen-quiet-ms" name="qwen_quiet_ms" type="range" min="300" max="3000" step="100" value="800" aria-describedby="qwen-quiet-help">
+    <div class="timing-ends" aria-hidden="true"><span>300 毫秒 · 更快</span><span>3000 毫秒 · 多等一会</span></div>
+    <p class="field-help" id="qwen-quiet-help">默认 800 毫秒。常在说话停顿时抢答，可调到 1200 毫秒。同步调整千问断句，按 F2 仍可立即提交。</p>
+  </div>
+  <div class="field">
+    <label for="asr-vocabulary">识别词汇</label>
+    <select id="asr-vocabulary" name="asr_vocabulary" aria-describedby="vocabulary-help">
+      <option value="general">通用面试</option>
+      <option value="robotics">机器人测试（ROS 2、Jira、关节模组、工业总线）</option>
+      <option value="reliability">可靠性测试（电机、整机寿命、盐雾、赛模与飞模）</option>
+    </select>
+    <p class="field-help" id="vocabulary-help">通用面试不发送预设词表。两种专业模式会向千问发送对应的固定词表，并在本机结合语境纠错。</p>
+  </div>
+  <div class="field">
+    <label for="asr-aliases">本地术语纠错（可选）</label>
+    <textarea id="asr-aliases" name="asr_aliases" rows="3" maxlength="6000" spellcheck="false" aria-describedby="alias-help" placeholder="每行一条，例如&#10;肉丝兔=ROS 2&#10;吉拉提单=Jira 提单"></textarea>
+    <p class="field-help" id="alias-help">适用于所有千问模式。每行填写“错词=正确写法”，最多 60 条。建议填写完整短语，避免误改。自定义表不发给千问，生成回答时会用修正后的问题。</p>
+    <details class="term-preview">
+      <summary>试一下纠错效果</summary>
+      <label for="term-sample">原始转写</label>
+      <textarea id="term-sample" rows="2" maxlength="1000">罗斯库的命令有哪些？请介绍 Java 的提单流程。</textarea>
+      <button class="button secondary small" type="button" id="preview-terms">本机预览</button>
+      <output id="term-result" class="field-help" aria-live="polite"></output>
+    </details>
+  </div>
+  <div class="qwen-asr-note"><strong>千问实时语音识别</strong><p>使用 qwen3-asr-flash-realtime，边听边转文字，适合在线面试中的连续对话。</p><p>无需下载本地模型。配置密钥并保存后，点击“开始监听”。</p></div></div><div id="local-asr-fields"><div class="form-grid"><div class="field"><label for="whisper-model">识别模型</label><select id="whisper-model" name="whisper_model"><option value="tiny">Tiny · 速度优先</option><option value="base">Base · 均衡</option><option value="small">Small · 准确优先</option></select></div><div class="field"><label for="asr-quality">识别质量</label><select id="asr-quality" name="asr_quality"><option value="fast">快速 · 等待较短</option><option value="balanced">均衡 · 默认</option><option value="accurate">准确 · 等待稍长</option></select></div></div><div class="inline-note">首次使用会下载识别模型。面试前点击「预热识别」，可减少首次等待。</div><button id="settings-warmup" type="button" class="button secondary small">保存并预热识别</button><details class="advanced-settings local-asr-advanced"><summary>本地中文识别调节</summary><div class="asr-preset"><button id="chinese-asr-preset" type="button" class="button secondary small"><svg class="icon"><use href="#i-spark"/></svg>中文面试优化</button><span class="field-help">应用中文语言、准确模式及较完整的断句。</span></div><p id="asr-preset-status" class="field-help" role="status" aria-live="polite"></p></details></div><div id="cloud-asr-fields" hidden><details class="cloud-asr-preset"><summary>填入其他语音服务</summary><button id="sensevoice-preset" type="button" class="button secondary small">填入 SenseVoice（硅基流动）</button><p id="cloud-preset-status" class="field-help" role="status" aria-live="polite">填写兼容服务地址和模型名称，再保存设置。需要该平台的语音 API Key，DeepSeek Key 不通用；费用以服务商为准。</p></details><div class="field"><label for="cloud-asr-url">音频转文字接口地址</label><input id="cloud-asr-url" name="cloud_asr_url" type="url" placeholder="https://你的服务地址/v1/audio/transcriptions"><span class="field-help">使用兼容音频转文字接口的 HTTPS 完整地址。</span></div><div class="field"><label for="cloud-asr-model">语音模型名称</label><input id="cloud-asr-model" name="cloud_asr_model" placeholder="例如：whisper-1"></div></div><div id="remote-asr-fields" hidden><div class="field"><label for="cloud-asr-key"><span id="cloud-key-label">语音服务 API Key</span><span id="cloud-key-status" class="saved-badge"></span></label><input id="cloud-asr-key" name="cloud_asr_key" type="password" autocomplete="new-password" placeholder="输入语音服务密钥"></div><label class="checkbox-label"><input id="delete-cloud-key" type="checkbox">清除已保存的语音密钥</label><div id="qwen-key-help" class="field-help" hidden>请填写阿里云百炼 API Key。DeepSeek Key 用于生成回答；切换语音服务后，请填写对应平台的密钥。<a href="https://help.aliyun.com/zh/model-studio/get-api-key" target="_blank" rel="noopener noreferrer">前往官方指引获取密钥 ↗</a></div><div class="inline-note" id="remote-audio-note">开启监听后，所选音频会发送给这里配置的语音服务。</div></div><details id="asr-advanced-settings" class="advanced-settings"><summary>停顿与延迟调节</summary><div class="form-grid"><div class="field"><label for="silence-ms">断句停顿（毫秒）</label><input id="silence-ms" name="silence_ms" type="number" min="350" max="2000" step="50" value="700"></div><div class="field"><label for="min-speech-ms">最短语音（毫秒）</label><input id="min-speech-ms" name="min_speech_ms" type="number" min="150" max="1500" step="50" value="300"></div><div class="field"><label for="max-segment-s">最长语音片段（秒）</label><input id="max-segment-s" name="max_segment_s" type="number" min="4" max="30" step="1" value="12"></div><div class="field"><label for="energy-threshold">声音检测阈值</label><input id="energy-threshold" name="energy_threshold" type="number" min="0.001" max="0.1" step="0.001" value="0.008"></div></div><span class="field-help">停顿越短，响应越快，也更容易把一句话拆开。通常先保持默认即可。</span></details><p id="warmup-status" class="field-help" aria-live="polite"></p></div></section></div><div class="settings-footer"><span>修改识别设置前，请先停止监听。</span><div class="settings-footer-actions"><button id="shutdown-app" type="button" class="button secondary"><svg class="icon"><use href="#i-stop"/></svg>退出应用</button><button id="save-settings" type="submit" class="button primary"><svg class="icon"><use href="#i-check"/></svg>保存设置</button></div></div></form>
+        </section>
+        <section id="view-history" class="view" aria-labelledby="history-title" hidden><div class="page-heading"><div><div class="eyebrow">AFTER THE CONVERSATION</div><h1 id="history-title">每次对话，都有积累。</h1><p>回看问题、整理经验，为下一次表达做好准备。</p></div><button id="refresh-history" type="button" class="button secondary"><svg class="icon"><use href="#i-refresh"/></svg>刷新记录</button></div><div class="history-layout"><section class="panel history-list-panel"><div class="panel-heading"><h2>已归档会话</h2><span id="history-count" class="small-badge">0 场</span></div><div id="history-list" class="history-list"></div></section><section class="panel history-detail-panel"><div class="panel-heading"><h2 id="history-detail-title">会话详情</h2><button id="export-history" type="button" class="text-button" hidden><svg class="icon"><use href="#i-download"/></svg>导出记录</button></div><div id="history-detail" class="history-detail"><div class="generic-empty"><svg class="icon"><use href="#i-clock"/></svg><h3>给每次面试留下记录</h3><p>新建会话时，当前会话会自动归档。<br>选择左侧记录，回看你的面试过程。</p></div></div></section></div></section>
+      </main>
+    </div>
+  </div>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+  <dialog id="voiceprint-dialog" aria-labelledby="voiceprint-title">
+    <div class="dialog-heading">
+      <h2 id="voiceprint-title">我的声纹</h2>
+      <button id="close-voiceprint" type="button" class="icon-button" aria-label="关闭我的声纹">×</button>
+    </div>
+    <p id="voiceprint-info">开启「区分说话人」后，匹配的发言会标为「我」，不会触发自动回答。</p>
+    <div class="field">
+      <label for="voiceprint-device">录制用麦克风</label>
+      <select id="voiceprint-device"></select>
+    </div>
+    <div class="voiceprint-reading">
+      <strong id="voiceprint-reading-title">请独自朗读约 8 秒</strong>
+      <p id="voiceprint-reading-text">你好，我正在准备下一场面试。我会结合自己做过的项目，介绍遇到的困难、解决的过程和最后的收获。</p>
+      <progress id="voiceprint-progress" max="8" value="0" aria-label="录制进度" hidden></progress>
+    </div>
+    <p id="voiceprint-status" role="status" aria-live="polite"></p>
+    <section id="voiceprint-test-panel" hidden aria-label="声纹验证">
+      <strong>验证声纹</strong>
+      <p>重新说一段话，检查是否能识别出你。也可以征得他人同意后，让对方单独说话，检查是否会误识别为你。</p>
+      <div class="voiceprint-test-actions">
+        <button id="test-voiceprint-self" class="button secondary" type="button">测试本人 · 8 秒</button>
+        <button id="test-voiceprint-other" class="button secondary" type="button">测试他人 · 8 秒</button>
+      </div>
+      <div id="voiceprint-test-results" aria-live="polite" hidden>
+        <div id="voiceprint-test-self-result" class="voiceprint-test-result" hidden></div>
+        <div id="voiceprint-test-other-result" class="voiceprint-test-result" hidden></div>
+        <p class="voiceprint-test-note">相似度是模型评分，不是识别准确率。实际面试中的噪声、短句和多人同时发言会影响结果。</p>
+      </div>
+    </section>
+    <p class="voiceprint-privacy">本次录音仅在本机处理，提取后即丢弃。声纹由当前 Windows 账户加密，所有面试档案共用。正式监听时，云端转写仍会接收所选音频。</p>
+    <div class="dialog-footer">
+      <button id="delete-voiceprint" class="text-button danger" type="button" hidden>删除声纹</button>
+      <button id="cancel-voiceprint" class="button secondary" type="button" hidden>取消录制</button>
+      <button id="record-voiceprint" class="button primary" type="button">录制并保存</button>
+    </div>
+  </dialog>
+  <dialog id="feedback-dialog"><form id="feedback-form"><div class="dialog-heading"><h2>让下一次回答更贴合你</h2><button id="close-feedback" type="button" class="icon-button" aria-label="关闭反馈">×</button></div><p>记录哪里需要改进，复盘时会参考这些反馈。</p><label for="feedback-note">你的反馈（可选）</label><textarea id="feedback-note" rows="4" placeholder="例如：太长了，希望突出我在项目中的具体行动。"></textarea><div class="dialog-footer"><button type="submit" class="button primary">保存反馈</button></div></form></dialog>
+  <dialog id="card-dialog" class="cards-dialog" aria-labelledby="card-title">
+    <form id="card-form">
+      <div class="dialog-heading"><h2 id="card-title">新建速答卡</h2><button type="button" class="icon-button" aria-label="关闭编辑" id="card-close">×</button></div>
+      <p id="card-target"></p>
+      <div class="field"><label for="card-question">标准问题</label><input id="card-question" required maxlength="500" placeholder="例如，如何判断扭矩衰减？"></div>
+      <div class="field"><label for="card-aliases">相似问法（选填，每行一种）</label><textarea id="card-aliases" rows="2" maxlength="3000" placeholder="例如，扭矩下降了多少怎么计算？"></textarea></div>
+      <div class="field"><label for="card-answer">完整回答</label><textarea id="card-answer" required rows="4" maxlength="8000" placeholder="用自己的话回答，保存前请核对经历和数字。"></textarea></div>
+      <div class="field"><label for="card-cue">极简提词（选填）</label><textarea id="card-cue" rows="2" maxlength="600" placeholder="一句结论、关键步骤或数字，留空时小窗自动提取。"></textarea></div>
+      <div class="field"><label for="card-source">资料来源（选填）</label><input id="card-source" maxlength="300" placeholder="例如，测试记录、规格书或假设算例"></div>
+      <div id="card-error" role="alert"></div>
+      <div class="dialog-footer">
+        <button type="button" id="card-cancel" class="button secondary">取消</button>
+        <button type="submit" id="card-save" class="button primary">保存速答卡</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="cards-import-dialog" class="cards-dialog" aria-labelledby="cards-import-title">
+    <div class="dialog-heading"><h2 id="cards-import-title">导入速答卡</h2><button type="button" class="icon-button" id="cards-import-close" aria-label="关闭导入">×</button></div>
+    <p id="cards-import-target"></p>
+    <div class="cards-format">【速答｜扭矩 衰减 怎么算|力矩 下降 多少】<br>我会将初始值与复测值的差除以初始值。</div>
+    <p>使用 UTF-8 文本。每张卡的关键词写在第一行，用竖线分隔不同问法，第二行写回答。相同标准问题会跳过。</p>
+    <input type="file" id="cards-file" accept=".txt,text/plain" aria-label="选择速答卡 TXT 文件">
+    <p id="cards-import-status" role="status"></p>
+    <div id="cards-import-list"></div>
+    <div class="dialog-footer">
+      <button type="button" id="cards-import-cancel" class="button secondary">取消</button>
+      <button type="button" id="cards-import-save" class="button primary" disabled>确认导入</button>
+    </div>
+  </dialog>
+</body>
+</html>
