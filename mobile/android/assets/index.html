@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>面试伴航</title>
+<link rel="stylesheet" href="app.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 32 32" class="brand" aria-hidden="true">
+    <rect width="32" height="32" rx="10" fill="#125c50"/>
+    <path d="M5 14L27 6L19 26L14 18L22 11L11 17Z" fill="#f1ffdf"/>
+    <path d="M11 17L22 11L14 18L11 24Z" fill="#9fdfb8"/>
+  </svg>
+  <h1>面试伴航</h1>
+  <button id="profile" data-page="prep"><i data-icon="folder"></i><span id="active"></span><i data-icon="down"></i></button>
+</header>
+<main>
+<section id="live">
+  <div id="hero">
+    <div class="status"><b></b><span id="status">麦克风待命</span></div>
+    <div id="time">00:00</div>
+    <div id="meter" hidden></div>
+    <button id="listen"><i data-icon="mic"></i><span id="listenText">开始监听</span></button>
+  </div>
+  <div class="card" id="composer">
+    <div class="row"><h2><i data-icon="sound"></i>面试问题</h2>
+      <label class="switch">自动回答<input type="checkbox" id="auto"></label>
+    </div>
+    <textarea id="question" rows="3" maxlength="3000" aria-label="面试问题" placeholder="输入问题，或开始监听后在这里编辑转写内容…"></textarea>
+    <div id="partial" hidden></div>
+    <div class="row"><button id="clear" class="muted"><i data-icon="erase"></i>清空</button>
+      <button class="primary" id="submit"><i data-icon="spark"></i>生成回答</button>
+    </div>
+  </div>
+  <div class="card" id="answer" hidden>
+    <div class="row"><h2><i data-icon="spark"></i><span id="answerTitle">口述回答</span></h2>
+      <button id="stop">停止生成</button><button id="copy"><i data-icon="copy"></i>复制</button>
+    </div>
+    <h3 id="asked"></h3><div id="response" class="text"></div><p id="result"></p>
+    <button id="again">重新编辑</button>
+  </div>
+  <div class="card" id="practice">
+    <div class="row"><h2><i data-icon="book"></i>轻松练一题</h2><button id="next"><i data-icon="refresh"></i>换一题</button></div>
+    <h3 id="sample"></h3><p id="tip" hidden></p>
+    <div class="row"><button id="hint">查看思路<i data-icon="down"></i></button><button id="use">用这道题<i data-icon="arrow"></i></button></div>
+  </div>
+  <button class="setup" id="setup" data-page="settings"><i data-icon="key"></i><span id="shortcut"></span><i data-icon="right"></i></button>
+</section>
+<section id="prep" hidden>
+  <div class="row"><h2 class="title">面试档案</h2><button id="create">＋ 新建档案</button></div>
+  <div class="card">
+    <select id="pick" aria-label="切换档案"></select>
+    <label>目标岗位<input id="role" maxlength="60" placeholder="例如，客户端开发工程师"></label>
+    <label>目标公司<input id="company" maxlength="60" placeholder="公司名称"></label>
+    <div class="row"><label for="resume">个人简历</label><button id="file">导入 TXT / MD / DOCX</button></div>
+    <textarea id="resume" rows="6" maxlength="20000" placeholder="粘贴经历、项目成果和技能"></textarea>
+    <label>岗位要求与公司资料<textarea id="job" rows="4" maxlength="8000" placeholder="职位描述、业务背景或面试重点"></textarea></label>
+    <label>回答偏好<textarea id="style" rows="2" maxlength="800" placeholder="例如，先说结论，控制在一分钟内"></textarea></label>
+    <div class="row"><button class="danger" id="remove">删除档案</button><button class="primary" id="save">保存并使用</button></div>
+  </div>
+  <button class="wide" id="plan">根据已保存档案生成准备清单</button>
+</section>
+<section id="history" hidden>
+  <div class="row"><h2 class="title">面试复盘</h2><button id="export">导出 Markdown</button></div>
+  <p id="count"></p>
+  <div id="empty" class="card"><i data-icon="history"></i><h3>还没有问答记录</h3><p>生成的回答会按档案保存在这台手机上。</p><button data-page="live">去练习<i data-icon="arrow"></i></button></div>
+  <div class="row" id="historyTools"><button class="primary" id="review">复盘最近问答</button><button class="danger" id="erase">清空记录</button></div>
+  <div id="records"></div>
+</section>
+<section id="settings" hidden>
+  <h2 class="title">连接与设置</h2>
+  <div class="card">
+    <h2><i data-icon="spark"></i>DeepSeek · 回答建议</h2>
+    <button class="wide" id="deep"></button>
+    <label>模型名称<input id="model" maxlength="100" autocapitalize="none" spellcheck="false"></label>
+    <button id="saveModel">保存模型</button>
+  </div>
+  <div class="card">
+    <h2><i data-icon="mic"></i>千问 · 实时转写</h2>
+    <button id="qwen" class="wide"></button>
+    <p>使用阿里云百炼北京地域密钥。仅采集手机麦克风，切到后台会停止监听。</p>
+  </div>
+  <div class="card"><h2>数据与隐私</h2>
+    <p>两项服务分别计费。监听时音频发送至千问，不保存录音。生成回答时，问题、当前档案和本次近期问答会发送至 DeepSeek。复盘使用最近 5 条问答。</p>
+    <p>请先征得参与者同意。密钥、档案及记录在本机加密保存，导出的文件为明文。卸载会清除应用内的数据。</p>
+    <p>面试伴航 · Android 1.0.0</p>
+  </div>
+</section>
+</main>
+<nav>
+  <button data-page="live" class="selected"><i data-icon="mic"></i>面试</button>
+  <button data-page="prep"><i data-icon="folder"></i>档案</button>
+  <button data-page="history"><i data-icon="history"></i>复盘</button>
+  <button data-page="settings"><i data-icon="settings"></i>设置</button>
+</nav>
+<div id="toast" role="status" hidden></div>
+</body></html>
